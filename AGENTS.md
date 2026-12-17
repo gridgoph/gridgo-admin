@@ -1,18 +1,21 @@
-# Project agent memory
+# GRIDGO Admin
 
-**GRIDGO Admin App** — the invite-only internal staff app (gridgoph/gridgo-api#125, hub claims #124). Expo SDK 57, Expo Router, NativeWind, Zustand, Clerk. Read the versioned Expo docs (https://docs.expo.dev/versions/v57.0.0/) before writing code. Built from gridgo-rider's conventions; when a shared rule changes (design tokens, `lib/api.ts` request/401 retry, release workflow), check gridgo-rider and gridgo-supplier first and keep them in step.
+Support invited staff and privileged operators at the pickup hub.
 
-- **Contract:** gridgo-api `docs/HUB_HANDOVER_API.md` is authoritative for every route, payload and error code. Read it before changing a call site. All calls go through `lib/api.ts`.
-- **Access is the API's, never Clerk's.** Same Clerk instance as every GRIDGO app (no separate sign-in application). `lib/access.ts` turns `/auth/me` memberships + `/staff/me` into `none | paused | granted{staff, adminRole}`; `app/_layout.tsx` guards routes with `Stack.Protected` and `app/(tabs)/_layout.tsx` hides tabs with `Tabs.Protected`. Signed in without access → only `app/invite.tsx` (redeem `POST /auth/staff/redeem`). Staff routes send `X-GRIDGO-Role: staff` (Operations/Super Admin, who are staff without an invite, send their own membership: `staffRequestRole`); Admin feeds send the caller's `ops_admin`/`super_admin` membership — a role the account lacks is a 403.
-- **A handover is only a 200 from `POST /staff/hub/claims`.** The app never compares QR and code itself. Every refusal blocks (`lib/handover.ts` `classifyClaimError`); mismatch/lock offer escalation via the API's `escalatePath` with the scanned `qrToken`. QR token and code live in memory only (`store/scan.ts`), never in storage or a URL.
-- **Scanner:** `components/QrScanner.tsx` (expo-camera). The typed fallback on the Scan screen is required — for a failed camera and for browser testing.
-- **Design system:** tokens in `global.css` + `constants/theme.ts` (copied from gridgo-rider; change both together). One yellow primary action per screen; status = icon + label + colour; Light and Dark identical. Copy uses typographic apostrophes (`’`) in JSX text — `react/no-unescaped-entities` rejects `'`.
-- **Commands:** `npx tsc --noEmit`, `npm run lint`, `npm test -- --maxWorkers=2`. Tests `await` both `render` and `fireEvent` (RNTL 14). CI: `.github/workflows/test.yml`; release: `.github/workflows/android-release.yml` (secrets listed in README → Release; guarded by `__tests__/releaseWorkflow.test.ts`).
-- **Browser testing:** `npx expo start --web --port <free>` (never 8081–8083). The dev bundle bounces loopback hosts to `admin.localhost` (`lib/devWebHost.ts`). The shared dev API must list that web origin in `CORS_ALLOWED_ORIGINS` *and* `CLERK_AUTHORIZED_PARTIES`, or every call is refused. On a loaded host Metro's watcher can miss edits: restart with `--clear` before trusting a screenshot.
+Infer the deliverable and observable acceptance criteria from the request. For implementation, choose reversible defaults and continue through verification without waiting for routine approval. Diagnose failures, correct them within scope and rerun checks. If a decision or missing access blocks one part, continue independent work. Preserve existing edits and respect review-only requests. Report the result, evidence and remaining gaps.
 
-## Maintaining this file
+[Shared working defaults and example prompts](https://github.com/gridgoph/gridgo-api/blob/dev/WORKFLOWS.md)
 
-Keep this file for knowledge useful to almost every future agent session in this project.
-Do not repeat what the codebase already shows; point to the authoritative file or command instead.
-Prefer rewriting or pruning existing entries over appending new ones.
-When updating this file, preserve this bar for all agents and keep entries concise.
+## Project boundaries
+
+- This is the Expo SDK 57 staff app. Clerk authenticates. `lib/access.ts` resolves `/auth/me` and `/staff/me`. Preserve access, pause and invitation gates in the root and tab layouts. Select the caller’s actual staff or privileged membership in `lib/api.ts`.
+- The gridgo-api contract is `docs/HUB_HANDOVER_API.md`. Only HTTP 200 from `POST /staff/hub/claims` authorizes a handout. Keep QR and code in memory only in `store/scan.ts`. Use `lib/handover.ts` for refusals and the returned escalation path.
+- Keep camera and typed fallback available. Use the shared mobile tokens in `global.css` and `constants/theme.ts`, with legible status labels in both themes.
+
+## Acceptance criteria
+
+- For changed claims or access, test both permitted and refused actions. Verify mismatch, lockout or transport failure cannot produce a successful handout.
+- Exercise the changed path and a relevant failure or recovery. For UI changes inspect the affected states on a suitable target. Distinguish native behavior from Expo web.
+- Run focused Jest tests during iteration. For app changes check `npx tsc --noEmit`, `npm run lint` and `npm test -- --maxWorkers=2` as appropriate to scope. Await React Native Testing Library 14 renders and events. Isolate interacting cases if subsequent renders go blank.
+
+See [README](README.md) for setup and release. For version-specific changes consult the [Expo SDK 57 documentation](https://docs.expo.dev/versions/v57.0.0/). Web development uses `admin.localhost` on a free port outside 8081–8083. The API must allow that origin in both CORS and Clerk. A stale Metro bundle may need a restart with `--clear`.
