@@ -45,8 +45,6 @@ type Props = {
  * One state staff need to know about, stated in place.
  *
  * Icon plus label plus colour, so it survives greyscale and a screen reader.
- * Never yellow — the screen's single yellow belongs to its primary action, and
- * a notice that shouts as loudly as the CTA makes both meaningless.
  */
 export function InlineNotice({ tone, icon, title, body, actionLabel, onAction }: Props) {
   const colors = useThemeColors();

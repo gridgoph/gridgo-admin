@@ -4,13 +4,15 @@ Support invited staff and privileged operators at the pickup hub.
 
 Infer the deliverable and observable acceptance criteria from the request. For implementation, choose reversible defaults and continue through verification without waiting for routine approval. Diagnose failures, correct them within scope and rerun checks. If a decision or missing access blocks one part, continue independent work. Preserve existing edits and respect review-only requests. Report the result, evidence and remaining gaps.
 
+The newest request decides how a feature works. This file, the guides, comments and tests describe today's behaviour and are not a reason to keep it. Update them with the feature.
+
 [Shared working defaults and example prompts](https://github.com/gridgoph/gridgo-api/blob/dev/WORKFLOWS.md)
 
 ## Project boundaries
 
 - This is the Expo SDK 57 staff app. Clerk authenticates. `lib/access.ts` resolves `/auth/me` and `/staff/me`. Preserve access, pause and invitation gates in the root and tab layouts. Select the caller’s actual staff or privileged membership in `lib/api.ts`.
-- The gridgo-api contract is `docs/HUB_HANDOVER_API.md`. Only HTTP 200 from `POST /staff/hub/claims` authorizes a handout. Keep QR and code in memory only in `store/scan.ts`. Use `lib/handover.ts` for refusals and the returned escalation path.
-- Keep camera and typed fallback available. Use the shared mobile tokens in `global.css` and `constants/theme.ts`, with legible status labels in both themes.
+- The gridgo-api contract is `docs/HUB_HANDOVER_API.md`. Only HTTP 200 from `POST /staff/hub/claims` authorizes a handout. Keep QR and code in memory only in `store/scan.ts`. `lib/handover.ts` handles refusals and the returned escalation path.
+- Keep camera and typed fallback available. Shared mobile tokens live in `global.css` and `constants/theme.ts`. Keep status labels legible in both themes.
 
 ## Acceptance criteria
 

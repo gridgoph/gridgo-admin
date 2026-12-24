@@ -52,12 +52,11 @@
   --color-accent: #1a1a1a;
   --color-accent-on: #ffffff;
 
-  /* Brand — small links and badges only, never a fill */
+  /* Brand — small links and badges */
   --color-brand: #d4a017;
   --color-brand-logo: #ffde58;
 
-  /* Action — see "the yellow rule". Identical in both themes, always black
-     text on top, one primary CTA per screen or bounded panel. */
+  /* Action — identical in both themes, dark text on yellow. */
   --color-action-yellow: #ffde58;
   --color-action-yellow-on: #1a1a1a;
   --color-action-yellow-on-muted: #5b5b5b;
@@ -115,7 +114,7 @@
   --spacing: 4px;
 
   /* -- Radius -------------------------------------------------------------
-     Fields 12, cards 12–16, pills 999. Do not mix arbitrary values. */
+     Fields 12, cards 12–16, pills 999. */
 
   --radius-*: initial;
 
@@ -129,8 +128,7 @@
   --radius-pill: 9999px;
 
   /* -- Elevation ----------------------------------------------------------
-     Border first. Reach for a shadow only when a border cannot carry the
-     separation — a sheet floating over content, for example. */
+     Shadows for surfaces such as a sheet floating over content. */
 
   --shadow-*: initial;
 
@@ -252,7 +250,7 @@
  * labels at. It is allowed here because a nav label never carries information
  * on its own — it sits under its icon, in a fixed row, naming a place the user
  * can also see. Keeping the 16px line box means it still lands on the 4px
- * grid. Do not reach for this anywhere else.
+ * grid.
  */
 @utility text-nav {
   font-family: var(--font-sans);
@@ -260,7 +258,7 @@
   line-height: 16px;
 }
 
-/** Button labels. Always a clear verb. */
+/** Button labels. */
 @utility text-button {
   font-family: var(--font-bold);
   font-size: 14px;

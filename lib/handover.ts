@@ -14,7 +14,7 @@ import {
  * handover on its own say-so: only a 200 from `POST /staff/hub/claims` is a
  * handover. Every refusal blocks — a mismatch is not a warning to click past,
  * it is "do not hand over the package", with escalation to Operations as the
- * only way forward (gridgoph/gridgo-api#125, decided 5 Oct).
+ * only way forward (gridgoph/gridgo-api#125).
  */
 
 /** Client codes are six digits. */
