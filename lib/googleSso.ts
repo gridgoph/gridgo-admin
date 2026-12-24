@@ -3,7 +3,7 @@
  *
  * The browser redirect and session activation are separate steps. Clerk may
  * return a created session without making it active, so the caller must adopt
- * that exact session before the rider projection bridge can evaluate access.
+ * that exact session before the access bridge can evaluate access.
  */
 
 export type GoogleSsoFlowResult = {

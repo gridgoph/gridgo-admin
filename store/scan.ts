@@ -18,7 +18,7 @@ import { useSession } from "@/store/session";
  * someone else's package, so they never touch storage or a route URL; leaving
  * the app mid-claim and coming back starts the claim again.
  */
-export type ScanStep = "scan" | "code" | "result";
+type ScanStep = "scan" | "code" | "result";
 
 type ScanState = {
   step: ScanStep;

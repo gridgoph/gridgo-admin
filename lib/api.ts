@@ -43,7 +43,7 @@ export type StaffProfile = {
   canHandout: boolean;
 };
 
-export type HubWindow = { weekday: number; opensMinute: number; closesMinute: number };
+type HubWindow = { weekday: number; opensMinute: number; closesMinute: number };
 
 export type HubSchedule = {
   utcOffsetMinutes: number;
@@ -164,7 +164,7 @@ export function resolveApiBase({
 }
 
 /** Pull a hostname from `host:port`, URL-like strings, or a bare host. */
-export function hostnameFromDevHostUri(hostUri: string | null | undefined): string | null {
+function hostnameFromDevHostUri(hostUri: string | null | undefined): string | null {
   const raw = hostUri?.trim();
   if (!raw) return null;
   try {
@@ -181,7 +181,7 @@ function expoDevHostUri(): string | null {
   return expoGo?.debuggerHost ?? null;
 }
 
-export function getApiBase(): string {
+function getApiBase(): string {
   const pageHostname =
     Platform.OS === "web" && typeof window !== "undefined"
       ? window.location.hostname?.trim() || null
@@ -221,7 +221,7 @@ async function bearer(options?: { skipCache?: boolean }): Promise<string | null>
   }
 }
 
-export const API_REQUEST_MS = 20_000;
+const API_REQUEST_MS = 20_000;
 
 type RequestOptions = {
   method?: "GET" | "POST" | "PATCH";
@@ -383,7 +383,7 @@ export function getDownloadUrl(role: RequestRole, fileId: string): Promise<Downl
 // ---- errors --------------------------------------------------------------
 
 /** True for anything shaped like a code or a status line, never a sentence. */
-export function isInternalCode(text: string): boolean {
+function isInternalCode(text: string): boolean {
   const trimmed = text.trim();
   if (!trimmed) return true;
   if (/^[a-z][a-z0-9]*([_-][a-z0-9]+)+$/i.test(trimmed)) return true;

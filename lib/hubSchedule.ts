@@ -25,7 +25,7 @@ export function hubDayKey(now: Date, utcOffsetMinutes: number): string {
 
 export function hubToday(schedule: HubSchedule, now: Date = new Date()): HubToday {
   const local = new Date(now.getTime() + schedule.utcOffsetMinutes * 60000);
-  const dayKey = local.toISOString().slice(0, 10);
+  const dayKey = hubDayKey(now, schedule.utcOffsetMinutes);
   if ((schedule.closures ?? []).some((c) => dayKey >= c.startDay && dayKey <= c.endDay)) {
     return { kind: "closed", dayKey, reason: "closure" };
   }

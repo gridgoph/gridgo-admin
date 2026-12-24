@@ -14,10 +14,10 @@ export type PasswordSignInContinuation =
   | { kind: "verification"; factor: ClerkSecondFactorStrategy }
   | { kind: "blocked"; message: string };
 
-export const clerkPasswordIncompleteMessage =
+const clerkPasswordIncompleteMessage =
   "This account needs another verification step. Please try again.";
 
-export const clerkNeedsNewPasswordMessage =
+const clerkNeedsNewPasswordMessage =
   "This account has to choose a new password before signing in. Tap “Recover password” to get a code.";
 
 export const clerkSignOutRecoveryMessage =
@@ -31,7 +31,7 @@ const SECOND_FACTOR_ORDER: ClerkSecondFactorStrategy[] = [
 ];
 
 /** Email code, else the first second factor Clerk listed. Never throw. */
-export function pickSupportedSecondFactor(
+function pickSupportedSecondFactor(
   factors?: readonly { strategy: string }[] | null,
 ): ClerkSecondFactorStrategy {
   const strategies = new Set((factors ?? []).map((factor) => factor.strategy));

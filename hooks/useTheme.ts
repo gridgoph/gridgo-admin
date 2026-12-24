@@ -57,7 +57,7 @@ export function setThemePreference(next: ThemePreference) {
 }
 
 /** Load the stored preference once at app start. Safe to call repeatedly. */
-export async function hydrateThemePreference(): Promise<void> {
+async function hydrateThemePreference(): Promise<void> {
   if (hydrated) return;
   try {
     const stored = await AsyncStorage.getItem(STORAGE_KEY);
