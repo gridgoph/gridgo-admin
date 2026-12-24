@@ -10,8 +10,8 @@ import { Pressable, Text, View } from "react-native";
 
 import { useThemeColors } from "@/hooks/useTheme";
 
-export type NoticeTone = "info" | "success" | "warning" | "error" | "neutral";
-export type NoticeIcon = "info" | "circle-check" | "triangle-alert" | "circle-x" | "clock";
+type NoticeTone = "info" | "success" | "warning" | "error" | "neutral";
+type NoticeIcon = "info" | "circle-check" | "triangle-alert" | "circle-x" | "clock";
 
 const ICONS = {
   info: CircleAlert,

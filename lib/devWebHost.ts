@@ -17,7 +17,7 @@ type DevWebLocation = {
   hash: string;
 };
 
-export function isolatedDevWebHref(location: DevWebLocation, isolatedHost: string): string | null {
+function isolatedDevWebHref(location: DevWebLocation, isolatedHost: string): string | null {
   if (location.hostname === isolatedHost) return null;
   if (!LOOPBACK.has(location.hostname)) return null;
   const port = location.port ? `:${location.port}` : "";

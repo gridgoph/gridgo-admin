@@ -11,7 +11,7 @@ const ICONS = {
   hub: ClipboardList,
 } satisfies Record<string, LucideIcon>;
 
-export type EmptyStateIcon = keyof typeof ICONS;
+type EmptyStateIcon = keyof typeof ICONS;
 
 type Props = {
   /** Which nothing this is — a glyph staff already know from the tab bar. */

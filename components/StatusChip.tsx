@@ -12,7 +12,7 @@ import { Text, View } from "react-native";
 import { useThemeColors } from "@/hooks/useTheme";
 
 /** Maps to the semantic colour tokens. `neutral` carries no signal. */
-export type StatusTone = "success" | "warning" | "error" | "info" | "neutral";
+type StatusTone = "success" | "warning" | "error" | "info" | "neutral";
 
 /**
  * The icons this app draws status from, keyed by their Lucide name.
@@ -30,7 +30,7 @@ const ICONS = {
   bell: Bell,
 } satisfies Record<string, LucideIcon>;
 
-export type StatusIconName = keyof typeof ICONS;
+type StatusIconName = keyof typeof ICONS;
 
 type Props = {
   tone: StatusTone;

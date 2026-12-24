@@ -25,7 +25,7 @@ const RADIUS = 13;
  * product identity. Every role that has a label renders it the same way: plain
  * type under the wordmark. One family, one presentation.
  */
-export type GridgoLogoRole =
+type GridgoLogoRole =
   | "client"
   | "business"
   | "supplier"
@@ -62,13 +62,6 @@ const ROLE_META: Record<GridgoLogoRole, RoleMeta> = {
   },
 };
 
-/** Pure helper for tests and callers that need the a11y string without render. */
-export function gridgoLogoAccessibilityLabel(
-  role: GridgoLogoRole = "client",
-): string {
-  return ROLE_META[role].accessibilityLabel;
-}
-
 /**
  * Every dimension in the lockup, derived from one number.
  *
@@ -92,7 +85,7 @@ export function gridgoLogoAccessibilityLabel(
  * below the natural leading are safe here in a way they would not be in body
  * copy.
  */
-export function gridgoLogoMetrics(size: number) {
+function gridgoLogoMetrics(size: number) {
   // The wordmark line box hugs its caps, so the mark's top edge lands on the
   // top of GRIDGO rather than floating above it. The role line carries the
   // leading instead: it opens the gap between the two lines and drops the
@@ -130,7 +123,7 @@ type MarkProps = {
   size?: number;
 };
 
-export function GridgoMark({ size = 28 }: MarkProps) {
+function GridgoMark({ size = 28 }: MarkProps) {
   const colors = useThemeColors();
 
   return (

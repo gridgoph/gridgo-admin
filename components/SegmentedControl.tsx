@@ -1,6 +1,6 @@
 import { Pressable, Text, View } from "react-native";
 
-export type Segment<T extends string> = {
+type Segment<T extends string> = {
   id: T;
   label: string;
 };
