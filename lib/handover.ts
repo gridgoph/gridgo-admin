@@ -129,7 +129,7 @@ export function classifyClaimError(error: unknown): ClaimOutcome {
   };
 }
 
-/** "Try again at 3:42 PM" for a locked QR; null when the API gave no time. */
+/** "Try again in 15 min" for a locked QR; null when the API gave no time. */
 export function retryAfterLabel(retryAfter: string | null, now: Date = new Date()): string | null {
   if (!retryAfter) return null;
   const at = new Date(retryAfter);

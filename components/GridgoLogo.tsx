@@ -10,8 +10,7 @@ import { useThemeColors } from "@/hooks/useTheme";
  * city — and the single yellow dot is the job moving through it. Six
  * structural dots, two muted, one brand.
  *
- * Drawn in SVG rather than nine Views so the same component can be exported
- * for the app icon and splash screen later. `react-native-svg` takes colours
+ * Drawn in SVG rather than nine Views. `react-native-svg` takes colours
  * as props, which classes cannot reach, so this file reads tokens directly.
  */
 
@@ -237,7 +236,7 @@ export function GridgoLogo({ size = 20, role = "client" }: Props) {
           GRID<Text className="text-brand">GO</Text>
         </Text>
         {meta.label ? (
-          // Same ink as the wordmark, a lighter cut and ~0.6x the size. It is
+          // Same ink as the wordmark, a lighter cut and 0.78x the size. It is
           // part of the lockup, not metadata under it, so it does not take the
           // muted grey.
           <Text
