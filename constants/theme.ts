@@ -158,7 +158,7 @@ export const fieldInputStyle = {
   textAlignVertical: "center" as const,
 };
 
-/** Fields 12, cards 12–16, pills 999. Do not mix arbitrary values. */
+/** Fields 12, cards 12–16, pills 999. */
 export const radius = {
   sm: 8,
   md: 12,
@@ -186,7 +186,7 @@ export const motion = {
   slow: 240,
 } as const;
 
-/** Border first. Use these only when a border cannot carry the separation. */
+/** Shadows for surfaces elevated above a border. */
 export const elevation = {
   card: {
     shadowColor: "#000000",

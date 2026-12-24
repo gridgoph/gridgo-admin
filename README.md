@@ -76,7 +76,7 @@ For local builds, set `GOOGLE_SERVICES_JSON` to the Firebase JSON file path or p
 
 ### Google Play test track
 
-Staff get the Admin App from a **private Play testing track** with only invited staff accounts added as testers (decided 18 Oct 2026, Q2 B). The workflow builds that bundle by hand on demand; the APK path above is unchanged.
+Staff get the Admin App from a **private Play testing track** with only invited staff accounts added as testers. The workflow builds that bundle by hand on demand; the APK path above is unchanged.
 
 1. **Actions → Android release APK or Play testing bundle → Run workflow**, choose `main`, select **play_bundle**.
 2. The run builds `./gradlew bundleRelease` with the same upload key and public configuration as the APK, and `scripts/verify-release-apk.sh` checks the `.aab` the same way (signer = keystore alias; API URL and Clerk live key inlined in `base/assets/index.android.bundle`). The bundle is kept as the `gridgo-admin-<version>-<sha>-play` Actions artifact for 7 days. Without **submit_to_play** nothing else happens; upload it in Play Console → Testing by hand.

@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""The Rider launcher is the GRIDGO wordmark lockup, not the 3x3 mark.
+"""The launcher icon uses the committed rasters under assets/images/.
 
-Captain locked the home-screen tile as GRIDGO + RIDER on a black plate.
-The committed rasters under assets/images/ are the source. This script
-does not paint a 3x3 over them.
+This script checks that assets/images/icon.png exists and does not paint a
+3x3 mark over it.
 """
 
 from __future__ import annotations

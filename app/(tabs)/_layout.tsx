@@ -29,7 +29,7 @@ export default function TabsLayout() {
 
   function icon(Icon: LucideIcon) {
     function TabIcon({ focused }: { focused: boolean }) {
-      // The selected tab is one of the few places actionYellow is allowed.
+      // Highlight the selected tab with actionYellow.
       return (
         <View
           className={`h-8 w-14 items-center justify-center rounded-pill ${focused ? "bg-action-yellow" : ""}`}
